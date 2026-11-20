@@ -17,11 +17,11 @@ public class PlayerController : MonoBehaviour
     private Vector3 spriteFlip;
 
     private InputAction MoveAction;
-
+    private Rigidbody2D rb;
     private bool isFlipped; //Boolean to see if the sprite is flipped or not
     void Awake()
     {
-        
+        rb = GetComponent<Rigidbody2D>();
         spriteFlip = transform.localScale;
 
         var playerActionMap = Actions.FindActionMap("Player"); //Finds the Actionmap 
@@ -34,13 +34,17 @@ public class PlayerController : MonoBehaviour
     {
         moveInput = MoveAction.ReadValue<Vector2>();
 
+
         if(moveInput.x > 0 && isFlipped || moveInput.x < 0 && !isFlipped)
         {
             isFlipped = !isFlipped;
             Flipped();
         }
     }
-
+    private void FixedUpdate()
+    {
+        rb.linearVelocity = moveInput * moveSpeed;
+    }
     private void Flipped()
     {
         spriteFlip.x = -spriteFlip.x;
