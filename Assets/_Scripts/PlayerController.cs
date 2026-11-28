@@ -8,10 +8,7 @@ public class PlayerController : MonoBehaviour
 
     
     [SerializeField] private InputActionAsset Actions; //Reference to Action map
-
-    
-
-
+    public Animator animator; // fetch anim
     private Vector2 moveInput; //Vector 2 set up for movement
 
     private Vector3 spriteFlip;
@@ -26,12 +23,13 @@ public class PlayerController : MonoBehaviour
 
         var playerActionMap = Actions.FindActionMap("Player"); //Finds the Actionmap 
         MoveAction = playerActionMap.FindAction("Move"); //Finds the move action within the Player action map
-        MoveAction.Enable(); //Enamples the action
+        MoveAction.Enable(); //Enables the action
     }
 
     // Update is called once per frame
     void Update()
     {
+        
         moveInput = MoveAction.ReadValue<Vector2>();
 
 
@@ -40,6 +38,9 @@ public class PlayerController : MonoBehaviour
             isFlipped = !isFlipped;
             Flipped();
         }
+        animator.SetBool("IsWalkingLR", moveInput.x != 0f);
+        animator.SetBool("IsWalkingUp", moveInput.y > 0f);
+        animator.SetBool("IsWalkingDown", moveInput.y < 0f);
     }
     private void FixedUpdate()
     {
