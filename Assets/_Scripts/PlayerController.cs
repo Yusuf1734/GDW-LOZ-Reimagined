@@ -35,7 +35,7 @@ public class PlayerController : MonoBehaviour
         {
             moveInput.y = 0;
         }
-
+        //This if statement above makes it so there is only 4 directional movement
 
         if (moveInput.x > 0 && isFlipped || moveInput.x < 0 && !isFlipped)
         {
