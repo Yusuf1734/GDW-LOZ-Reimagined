@@ -29,11 +29,15 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
         moveInput = MoveAction.ReadValue<Vector2>();
+        if (moveInput.x != 0)
+        {
+            moveInput.y = 0;
+        }
 
 
-        if(moveInput.x > 0 && isFlipped || moveInput.x < 0 && !isFlipped)
+        if (moveInput.x > 0 && isFlipped || moveInput.x < 0 && !isFlipped)
         {
             isFlipped = !isFlipped;
             Flipped();
