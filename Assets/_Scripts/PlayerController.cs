@@ -29,7 +29,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
         moveInput = MoveAction.ReadValue<Vector2>();
         if (moveInput.x != 0)
         {
@@ -37,7 +37,7 @@ public class PlayerController : MonoBehaviour
         }
         //This if statement above makes it so there is only 4 directional movement
 
-        if(moveInput.x > 0 && isFlipped || moveInput.x < 0 && !isFlipped)
+        if (moveInput.x > 0 && isFlipped || moveInput.x < 0 && !isFlipped)
         {
             isFlipped = !isFlipped;
             Flipped();
