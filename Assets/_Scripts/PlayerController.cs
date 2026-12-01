@@ -12,6 +12,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float attackDuration = 0.2f; // How long the sword stays visible
     [SerializeField] private float attackCooldown = 0.3f; // Time before you can attack again
     private Vector2 moveInput, lastMoveDirection; //Vector 2 set up for movement
+    public Animator animator; // fetch anim
+    private Vector2 moveInput; //Vector 2 set up for movement
 
     private Vector3 spriteFlip;
     private InputAction MoveAction, AttackAction;
@@ -28,12 +30,12 @@ public class PlayerController : MonoBehaviour
         MoveAction.Enable(); //Enamples the action
         AttackAction = playerActionMap.FindAction("Attack");
         AttackAction.Enable();
+        MoveAction.Enable(); //Enables the action
     }
 
     // Update is called once per frame
     void Update()
     {
-        moveInput = MoveAction.ReadValue<Vector2>();
 
         if (moveInput != Vector2.zero)
         {
@@ -57,6 +59,9 @@ public class PlayerController : MonoBehaviour
             Attack();
             nextAttackTime = Time.time + attackCooldown;
         }
+        animator.SetBool("IsWalkingLR", moveInput.x != 0f);
+        animator.SetBool("IsWalkingUp", moveInput.y > 0f);
+        animator.SetBool("IsWalkingDown", moveInput.y < 0f);
     }
     private void FixedUpdate()
     {
