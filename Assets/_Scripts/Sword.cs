@@ -18,9 +18,13 @@ public class Sword : MonoBehaviour
 
         if (!hitEnemies.Add(enemyRoot)) return;
 
-        if (enemyRoot.TryGetComponent(out EnemyController enemy))
+        if (enemyRoot.TryGetComponent(out Enemy enemy))
         {
-            enemy.TakeDamage(damage);
+            enemy.takeDamage(damage, transform.up);
         }
+    }
+    private void OnEnable()
+    {
+        hitEnemies.Clear();
     }
 }

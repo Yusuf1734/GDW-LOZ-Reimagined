@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,13 +8,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f; //How fast the player moves
     [SerializeField] private InputActionAsset Actions; //Reference to Action map
     [Header("Attack Setting")]
-    [SerializeField] private GameObject swordPrefab;
+    [SerializeField] private GameObject sword;
     [SerializeField] private float attackOffset = 1.0f;   // Distance in front of the player
-    [SerializeField] private float attackDuration = 0.2f; // How long the sword stays visible
-    [SerializeField] private float attackCooldown = 0.3f; // Time before you can attack again
+    [SerializeField] private float attackDuration = 0.4f; // How long the sword stays visible
+    [SerializeField] private float attackCooldown = 0.6f; // Time before you can attack again
+    
     private Vector2 moveInput, lastMoveDirection; //Vector 2 set up for movement
     public Animator animator; // fetch anim
-    private Vector2 moveInput; //Vector 2 set up for movement
 
     private Vector3 spriteFlip;
     private InputAction MoveAction, AttackAction;
@@ -30,13 +31,17 @@ public class PlayerController : MonoBehaviour
         MoveAction.Enable(); //Enamples the action
         AttackAction = playerActionMap.FindAction("Attack");
         AttackAction.Enable();
-        MoveAction.Enable(); //Enables the action
+        lastMoveDirection = Vector2.down;
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        moveInput = MoveAction.ReadValue<Vector2>();
+        if (moveInput.x != 0)
+        {
+            moveInput.y = 0;
+        }
         if (moveInput != Vector2.zero)
         {
             // Snap to 4 directions (Up, Down, Left, Right) for classic Zelda feel
@@ -54,10 +59,14 @@ public class PlayerController : MonoBehaviour
             isFlipped = !isFlipped;
             Flipped();
         }
-        if (AttackAction.WasPressedThisFrame() && Time.time >= nextAttackTime)
+        if (nextAttackTime > 0f)
+        {
+            nextAttackTime -= Time.deltaTime;
+        }
+        if (AttackAction.WasPressedThisFrame() && nextAttackTime <= 0f)
         {
             Attack();
-            nextAttackTime = Time.time + attackCooldown;
+            nextAttackTime = attackCooldown;
         }
         animator.SetBool("IsWalkingLR", moveInput.x != 0f);
         animator.SetBool("IsWalkingUp", moveInput.y > 0f);
@@ -74,19 +83,23 @@ public class PlayerController : MonoBehaviour
     }
     private void Attack()
     {
-        if (swordPrefab == null) return;
+        if (lastMoveDirection.y > 0f)
+            animator.SetTrigger("AttackU");
+        else if (lastMoveDirection.y < 0f)
+            animator.SetTrigger("AttackD");
+        else
+            animator.SetTrigger("AttackLR");
+        StartCoroutine(AttackRoutine());
+    }
+    private IEnumerator AttackRoutine()
+    {
+        Vector3 pos = transform.position + (Vector3)(lastMoveDirection * attackOffset);
+        Quaternion rotation = Quaternion.FromToRotation(Vector3.up, lastMoveDirection);
 
-        // 1. Calculate spawn position in front of the player
-        Vector3 spawnPos = transform.position + (Vector3)(lastMoveDirection * attackOffset);
+        sword.transform.SetPositionAndRotation(pos, rotation);
+        sword.SetActive(true);
 
-        // 2. Calculate rotation based on facing direction (assumes default sprite points UP)
-        float angle = Mathf.Atan2(lastMoveDirection.y, lastMoveDirection.x) * Mathf.Rad2Deg - 90f;
-        Quaternion spawnRot = Quaternion.Euler(0, 0, angle);
-
-        // 3. Spawn the sword as a child of the player (so it moves with you)
-        GameObject tempSword = Instantiate(swordPrefab, spawnPos, spawnRot, transform);
-
-        // 4. Destroy it after the attack duration finishes
-        Destroy(tempSword, attackDuration);
+        yield return new WaitForSeconds(attackDuration);
+        sword.SetActive(false);
     }
 }
