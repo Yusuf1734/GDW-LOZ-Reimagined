@@ -3810,7 +3810,7 @@ MonoBehaviour:
   moveSpeed: 5
   Actions: {fileID: -944628639613478452, guid: 2a59175f0ff9cdc48bb778f8a39f0516, type: 3}
   sword: {fileID: 1785332506}
-  attackOffset: 1
+  attackOffset: 0.1
   attackDuration: 0.2
   attackCooldown: 0.3
   animator: {fileID: 1592220434}
@@ -4451,7 +4451,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.11222197}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -4461,7 +4461,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 0.7755561}
   m_EdgeRadius: 0
 --- !u!114 &1785332509
 MonoBehaviour:
