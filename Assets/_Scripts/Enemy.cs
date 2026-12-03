@@ -18,6 +18,9 @@ public class Enemy : MonoBehaviour
     [Header("KB")]
     [SerializeField] private float kbForce = 8f;
     [SerializeField] private float kbTime = 0.15f;
+    [Header("Experience")]
+    [SerializeField] private int xpReward = 25;
+
     private float kbTimer;
 
     private int currentHealth;
@@ -27,6 +30,7 @@ public class Enemy : MonoBehaviour
     private bool WasChasing;
     private Rigidbody2D rb;
     private Transform player;
+    private PlayerLevel playerLevel;
 
     private void Awake()
     {
@@ -36,7 +40,11 @@ public class Enemy : MonoBehaviour
 
         GameObject playerObject = GameObject.FindGameObjectWithTag(playerTag);
         if (playerObject != null)
+        {
             player = playerObject.transform;
+            playerLevel = playerObject.GetComponent<PlayerLevel>();
+        }
+            
     }
     private void FixedUpdate()
     {
@@ -81,6 +89,10 @@ public class Enemy : MonoBehaviour
 
         if (currentHealth <= 0)
         {
+            if (playerLevel != null)
+            {
+                playerLevel.AddXP(xpReward);
+            }
             Destroy(gameObject);
         }
         rb.linearVelocity = kbDir.normalized * kbForce;

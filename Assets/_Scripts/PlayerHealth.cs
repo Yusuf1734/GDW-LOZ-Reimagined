@@ -57,4 +57,14 @@ public class PlayerHealth : MonoBehaviour
         }
 
     }
+
+    public void IncreaseMaxHealth(int amount)
+    {
+        maxHealth += amount;
+        currentHealth += amount;
+
+        GetHearts();
+
+        Debug.Log("Maximum Health: " + maxHealth);
+    }
 }
