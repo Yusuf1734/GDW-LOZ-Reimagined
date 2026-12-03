@@ -161,8 +161,9 @@ MonoBehaviour:
   contactDamage: 1
   damageCooldown: 1
   playerTag: Player
-  kbForce: 8
+  kbForce: 12
   kbTime: 0.15
+  xpReward: 25
 --- !u!50 &1148531349740646648
 Rigidbody2D:
   serializedVersion: 5
