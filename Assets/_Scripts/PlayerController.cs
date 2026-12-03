@@ -15,7 +15,7 @@ public class PlayerController : MonoBehaviour
     
     private Vector2 moveInput, lastMoveDirection; //Vector 2 set up for movement
     public Animator animator; // fetch anim
-
+    [SerializeField] private float animSpeed = 1.0f;
     private Vector3 spriteFlip;
     private InputAction MoveAction, AttackAction;
     private Rigidbody2D rb;
@@ -25,7 +25,7 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         spriteFlip = transform.localScale;
-
+        animator.speed = animSpeed;
         var playerActionMap = Actions.FindActionMap("Player"); //Finds the Actionmap 
         MoveAction = playerActionMap.FindAction("Move"); //Finds the move action within the Player action map
         MoveAction.Enable(); //Enamples the action
