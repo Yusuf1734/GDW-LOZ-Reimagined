@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -101,5 +102,13 @@ public class PlayerController : MonoBehaviour
 
         yield return new WaitForSeconds(attackDuration);
         sword.SetActive(false);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.CompareTag("EndGame"))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1); //Changes the Scene to You Win Screen by just adding the current scene by 1 index
+        }
     }
 }
