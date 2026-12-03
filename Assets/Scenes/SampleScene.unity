@@ -9954,6 +9954,7 @@ GameObject:
   - component: {fileID: 1592220433}
   - component: {fileID: 1592220434}
   - component: {fileID: 1592220435}
+  - component: {fileID: 1592220436}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -10167,6 +10168,21 @@ MonoBehaviour:
   maxHealth: 5
   heartPlacement: {fileID: 1507957464}
   heartPrefab: {fileID: 8987504619762911266, guid: a1bf5d9e919243341bdcc5bf2b28472e, type: 3}
+--- !u!114 &1592220436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1592220427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a934e52c3e78da24e84126524ac892d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLevel
+  level: 1
+  currentXP: 0
+  xpToNextLevel: 100
 --- !u!1001 &1596698715
 PrefabInstance:
   m_ObjectHideFlags: 0

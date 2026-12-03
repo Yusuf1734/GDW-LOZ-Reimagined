@@ -20,6 +20,7 @@ public class Sword : MonoBehaviour
 
         if (enemyRoot.TryGetComponent(out Enemy enemy))
         {
+            int currentDamage = damage;
             enemy.takeDamage(damage, transform.up);
         }
     }
