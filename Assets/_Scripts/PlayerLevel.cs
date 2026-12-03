@@ -6,8 +6,6 @@ public class PlayerLevel : MonoBehaviour
     public int currentXP = 0;
     public int xpToNextLevel = 100;
 
-    public int attackDamage = 10;
-
     private PlayerHealth playerHealth;
 
     private void Awake()
@@ -35,14 +33,11 @@ public class PlayerLevel : MonoBehaviour
 
         xpToNextLevel += 50;
 
-        attackDamage += 5;
-
         if (playerHealth != null)
         {
             playerHealth.IncreaseMaxHealth(1);
         }
 
         Debug.Log("LEVEL UP! Level: " + level);
-        Debug.Log("Attack Damage: " + attackDamage);
     }
 }

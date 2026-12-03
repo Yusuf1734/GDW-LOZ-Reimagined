@@ -61,7 +61,7 @@ public class PlayerHealth : MonoBehaviour
     public void IncreaseMaxHealth(int amount)
     {
         maxHealth += amount;
-        currentHealth += amount;
+        currentHealth += maxHealth;
 
         GetHearts();
 

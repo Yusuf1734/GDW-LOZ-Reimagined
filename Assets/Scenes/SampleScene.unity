@@ -10183,7 +10183,6 @@ MonoBehaviour:
   level: 1
   currentXP: 0
   xpToNextLevel: 100
-  attackDamage: 10
 --- !u!1001 &1596698715
 PrefabInstance:
   m_ObjectHideFlags: 0
