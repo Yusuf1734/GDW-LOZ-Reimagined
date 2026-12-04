@@ -169,6 +169,7 @@ public class PlayerController : MonoBehaviour
         audioSource.pitch = Mathf.Pow(2f, semitones[i] / 12f); // calculating semitone is 2^(semitones/12) super simple music math
         audioSource.clip = noteClip;
         audioSource.Play();
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
