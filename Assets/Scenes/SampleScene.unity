@@ -10269,9 +10269,9 @@ MonoBehaviour:
   moveSpeed: 5
   Actions: {fileID: -944628639613478452, guid: 2a59175f0ff9cdc48bb778f8a39f0516, type: 3}
   sword: {fileID: 1785332506}
-  attackOffset: 0.1
+  attackOffset: 0.2
   attackDuration: 0.2
-  attackCooldown: 0.3
+  attackCooldown: 0.2
   animator: {fileID: 1592220434}
   animSpeed: 2
 --- !u!61 &1592220432
@@ -12529,6 +12529,10 @@ PrefabInstance:
     - target: {fileID: 3256517957087272991, guid: aef41656b27fc3544835e9850ecd4cf0, type: 3}
       propertyPath: m_Name
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 7870535850678882273, guid: aef41656b27fc3544835e9850ecd4cf0, type: 3}
+      propertyPath: kbForce
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
